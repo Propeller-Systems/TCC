@@ -325,6 +325,7 @@ async function abrirModalFoto(finalidade = "atestado") {
         width: "90%",
         maxWidth: "600px",
         height: "auto"
+        
     });
 
     modal.innerHTML = `
@@ -848,7 +849,7 @@ function abrirModalVisualizacao(documento) {
 
     const fechar = document.createElement("button");
     fechar.type = "button";
-    fechar.textContent = "Fechar";
+    fechar.className = "btn btn-close btn-danger";
 
     Object.assign(fechar.style, {
         float: "right",

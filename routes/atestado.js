@@ -1,4 +1,3 @@
-
 const express = require("express");
 const router = express.Router();
 
@@ -202,6 +201,58 @@ router.get("/:id/arquivo", somenteAdmin, async (req, res) => {
 
         res.status(500).json({
             error: "Erro ao acessar o arquivo."
+        });
+    }
+});
+
+// DELETE /api/atestados/:id
+// Administrador exclui um atestado
+router.delete("/:id", somenteAdmin, async (req, res) => {
+    try {
+        const id = Number(req.params.id);
+
+        if (!Number.isInteger(id) || id <= 0) {
+            return res.status(400).json({
+                error: "ID inválido."
+            });
+        }
+
+        const atestado = await prisma.atestado.findUnique({
+            where: {
+                idatestado: id
+            }
+        });
+
+        if (!atestado) {
+            return res.status(404).json({
+                error: "Atestado não encontrado."
+            });
+        }
+
+        await prisma.atestado.delete({
+            where: {
+                idatestado: id
+            }
+        });
+
+        const caminhoArquivo = path.join(
+            pastaAtestados,
+            path.basename(atestado.caminho)
+        );
+
+        if (fs.existsSync(caminhoArquivo)) {
+            fs.unlinkSync(caminhoArquivo);
+        }
+
+        res.json({
+            mensagem: "Atestado excluído com sucesso."
+        });
+
+    } catch (error) {
+        console.error("Erro ao excluir atestado:", error);
+
+        res.status(500).json({
+            error: "Não foi possível excluir o atestado."
         });
     }
 });

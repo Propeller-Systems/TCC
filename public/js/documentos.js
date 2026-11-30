@@ -250,20 +250,48 @@ function criarAtestadoHTML(atestado) {
 
     informacoes.append(titulo, data, identificacao);
 
-    const visualizar = document.createElement("button");
+    const excluir = document.createElement("button");
 
-    visualizar.type = "button";
-    visualizar.className = "btn btn-primary";
-    visualizar.textContent = "Visualizar imagem";
+    excluir.type = "button";
+    excluir.className = "btn btn-danger atestado-excluir";
+    excluir.textContent = "Excluir";
 
-    visualizar.addEventListener("click", (event) => {
+    excluir.addEventListener("click", async (event) => {
         event.stopPropagation();
-        abrirModalAtestado(atestado);
+        await excluirAtestado(atestado);
     });
 
-    div.append(informacoes, visualizar);
+    div.append(informacoes, excluir);
 
     return div;
+}
+
+async function excluirAtestado(atestado) {
+    if (window.usuarioLogado?.usuariocol !== "admin") {
+        return;
+    }
+
+    if (!confirm(`Deseja excluir o atestado de ${atestado.usuario?.nome || "Funcionário"}?`)) {
+        return;
+    }
+
+    try {
+        const response = await fetch(`/api/atestados/${atestado.idatestado}`, {
+            method: "DELETE"
+        });
+
+        const resultado = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            throw new Error(resultado.error || "Erro ao excluir atestado.");
+        }
+
+        alert("Atestado excluído com sucesso!");
+        await carregarAtestados();
+    } catch (error) {
+        console.error("Erro ao excluir atestado:", error);
+        alert(error.message);
+    }
 }
 
 function abrirModalAtestado(atestado) {
@@ -278,65 +306,62 @@ function abrirModalAtestado(atestado) {
     const modal = document.createElement("dialog");
 
     modal.id = "modalAtestado";
-    modal.className = "container-cms";
+    modal.className = "container-cms atestado-modal";
 
-    Object.assign(modal.style, {
-        width: "90%",
-        maxWidth: "900px",
-        maxHeight: "90vh",
-        padding: "20px"
-    });
+    const cabecalho = document.createElement("div");
+    cabecalho.className = "atestado-modal-cabecalho";
 
     const titulo = document.createElement("h2");
-
     titulo.textContent =
         `Atestado - ${atestado.usuario?.nome || "Funcionário"}`;
 
     const data = document.createElement("p");
-
+    data.className = "atestado-modal-data";
     data.textContent = atestado.dtEnvio
         ? new Date(atestado.dtEnvio).toLocaleString("pt-BR")
         : "Data não disponível";
 
-    const imagem = document.createElement("img");
+    const fecharTopo = document.createElement("button");
+    fecharTopo.type = "button";
+    fecharTopo.className = "atestado-modal-fechar";
+    fecharTopo.setAttribute("aria-label", "Fechar modal");
+    fecharTopo.textContent = "×";
 
-    imagem.src = `/api/atestados/${atestado.idatestado}/arquivo`;
-    imagem.alt = "Imagem do atestado";
-
-    Object.assign(imagem.style, {
-        display: "block",
-        maxWidth: "100%",
-        maxHeight: "65vh",
-        margin: "20px auto",
-        objectFit: "contain"
-    });
-
-    const fechar = document.createElement("button");
-
-    fechar.type = "button";
-    fechar.className = "btn btn-danger";
-    fechar.textContent = "Fechar";
-
-    fechar.addEventListener("click", () => {
-        modal.close();
+    const fecharModal = () => {
+        if (modal.open) modal.close();
         modal.remove();
-    });
+    };
+
+    fecharTopo.addEventListener("click", fecharModal);
+
+    cabecalho.append(titulo, data, fecharTopo);
+
+    const areaImagem = document.createElement("div");
+    areaImagem.className = "atestado-modal-imagem";
+
+    const imagem = document.createElement("img");
+    imagem.src = `/api/atestados/${atestado.idatestado}/arquivo`;
+    imagem.alt = `Imagem do atestado de ${atestado.usuario?.nome || "funcionário"}`;
+
+    const fecharRodape = document.createElement("button");
+    fecharRodape.type = "button";
+    fecharRodape.className = "btn btn-danger atestado-modal-botao";
+    fecharRodape.textContent = "Fechar";
+    fecharRodape.addEventListener("click", fecharModal);
 
     imagem.addEventListener("error", () => {
-        imagem.alt = "Não foi possível carregar a imagem.";
+        areaImagem.classList.add("erro");
+        areaImagem.textContent = "Não foi possível carregar a imagem do atestado.";
     });
 
-    modal.append(titulo, data, imagem, fechar);
+    areaImagem.appendChild(imagem);
+    modal.append(cabecalho, areaImagem, fecharRodape);
 
     document.body.appendChild(modal);
-
     modal.showModal();
 
     modal.addEventListener("click", (event) => {
-        if (event.target === modal) {
-            modal.close();
-            modal.remove();
-        }
+        if (event.target === modal) fecharModal();
     });
 }
 
