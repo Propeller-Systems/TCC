@@ -39,11 +39,11 @@
 }
 
 #sidebar ul li.active a {
-    color: rgb(0, 0, 255);
+    color: #d7263d;
 }
 
 #sidebar ul li.active a svg {
-    fill: blue;
+    fill: #d7263d;
 }
 
 #sidebar a, #sidebar .dropdown-btn, #sidebar .logo{
@@ -154,8 +154,8 @@
     background-color: var(--secondary-color);
 }
 
-.profile{
-    margin-top: 90%;
+#sidebar .profile{
+    margin-top: auto;
 }
 
 @media (max-width: 800px){
@@ -255,9 +255,11 @@
             justify-content: center;
         }
 
-        .profile{
+        #sidebar .profile{
             position: absolute;
             right: 0;
+            bottom: 0;
+            margin-top: 0;
         }
     }
 }

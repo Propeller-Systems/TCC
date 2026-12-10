@@ -40,8 +40,7 @@ body{
     position:absolute;
     right: 2em;
     bottom: 1em;
-    width: 8rem;
-    height:auto;
+    max-height:2rem;
 }
 
 /* Login */
@@ -231,7 +230,7 @@ main p{
         border-radius: 15px;
         box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
     }
-    
+
 }
 
 /* Botoes */
@@ -243,6 +242,118 @@ main p{
     right: 2%;
     top: 3%;
     z-index: 9;
+}
+
+/* Daltonism filter controls */
+html[data-color-filter="color-filter-protanopia"] {
+    filter: url("#color-filter-protanopia");
+}
+
+html[data-color-filter="color-filter-deuteranopia"] {
+    filter: url("#color-filter-deuteranopia");
+}
+
+html[data-color-filter="color-filter-tritanopia"] {
+    filter: url("#color-filter-tritanopia");
+}
+
+html[data-color-filter="color-filter-achromatopsia"] {
+    filter: url("#color-filter-achromatopsia");
+}
+
+#color-filter-definitions {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+#daltonism-widget {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 10000;
+    font-family: inherit;
+}
+
+#daltonism-toggle {
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--primary-color);
+    color: var(--text-color-primary);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#daltonism-toggle:hover,
+#daltonism-toggle:focus-visible {
+    background: var(--secondary-color);
+}
+
+#daltonism-panel {
+    position: absolute;
+    right: calc(100% + 0.75rem);
+    bottom: 0;
+    width: min(19rem, calc(100vw - 2rem));
+    padding: 1rem;
+    border: 1px solid #d0d0d0;
+    border-radius: 0.75rem;
+    background: #fff;
+    color: #222;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+#daltonism-panel[hidden] {
+    display: none;
+}
+
+.daltonism-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.daltonism-panel-header h2 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+#daltonism-close {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+#daltonism-panel label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+}
+
+#daltonism-select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem;
+    border: 1px solid #777;
+    border-radius: 0.35rem;
+    background: #fff;
+    color: #222;
+    font: inherit;
+}
+
+#daltonism-panel p {
+    margin: 0.65rem 0 0;
+    padding: 0;
+    font-size: 0.85rem;
 }
 
 /* Tags */
@@ -266,27 +377,6 @@ ul{
     padding-left: 0;
 }
 
-/* Profile Styles */
-
-.picture-profile {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-bottom: 1em;
-}
-
-.name{
-    margin-left: 10px;
-    font-size: 1.5em;
-    font-weight: bold;
-    margin-bottom: 0.5em;
-}
-
-.profile{
-    margin-top: 100%;
-}
-
 /* animações */
 
 @keyframes animacaoOpenCms{
@@ -295,5 +385,167 @@ ul{
     }
     to{
         opacity: 1;
+    }
+}
+
+@media(max-width: 800px){
+    #daltonism-widget {
+        bottom: 76px;
+    }
+
+    #daltonism-panel {
+        right: 0;
+        bottom: calc(100% + 0.75rem);
+    }
+}
+
+@media(max-width: 600px){
+    .profile-page .profile-main {
+        padding: 1rem 0.5rem 6rem;
+    }
+
+    .profile-header {
+        align-items: flex-start;
+        margin-bottom: 0.5rem;
+    }
+
+    .profile-identity {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.85rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .profile-identity-copy {
+        padding: 0 0 0.55rem;
+    }
+
+    .profile-avatar {
+        width: 6rem;
+        height: 6rem;
+        flex-basis: 6rem;
+    }
+
+    .profile-details {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Notificações da Home */
+.notifications-panel {
+    width: calc(100% - 2rem);
+    max-width: 900px;
+    margin: 0 auto 2rem auto;
+    padding: 1rem;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+}
+
+.notifications-header h3 {
+    margin: 0;
+    color: var(--primary-color);
+}
+
+.notifications-header p {
+    margin: 0;
+    padding: 0.25rem 0 0 0;
+}
+
+.notifications-list {
+    display: grid;
+    gap: 0.55rem;
+    margin-top: 0.75rem;
+}
+
+.notification-card {
+    position: relative;
+    min-height: 78px;
+    padding: 0.7rem 7.5rem 0.7rem 0.8rem;
+    border: 1px solid #e1e1e1;
+    border-left: 4px solid var(--secondary-color);
+    border-radius: 10px;
+    background: #fafafa;
+}
+
+.notification-card h4 {
+    margin: 0.1rem 0 0.25rem 0;
+    font-size: 1rem;
+    color: var(--primary-color);
+}
+
+.notification-card p {
+    margin: 0;
+    padding: 0;
+    color: var(--text-color-sec);
+}
+
+.notification-kind {
+    color: #777;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.notification-tag {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    padding: 0.25rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.notification-tag-personal {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.notification-tag-recipient {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.notification-tag-general {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.notification-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.75rem;
+    color: #777;
+    font-size: 0.82rem;
+}
+
+.notification-link {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.notifications-empty {
+    margin: 0;
+    padding: 1rem;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .notifications-panel {
+        width: calc(100% - 1rem);
+        padding: 1rem;
+    }
+
+    .notification-card {
+        padding: 2.5rem 1rem 1rem 1rem;
+    }
+
+    .notification-tag {
+        top: 0.65rem;
+        right: 0.65rem;
     }
 }
