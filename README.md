@@ -63,7 +63,7 @@ O gestor tem a opção de enviar documentos aos funcionários.
 <img width="640,5" height="354" alt="image" src="https://github.com/user-attachments/assets/68ce1e6b-8dfc-4073-928c-f3c4af383751" />
 </div>
 
-Deve-se adicionar um título, uma descrição e anexar o pdf nas extensões permitidas
+Deve-se adicionar um título, uma descrição e anexar o arquivo nas extensões permitidas
 
 <div align="center">
 <img width="458" height="301" alt="image" src="https://github.com/user-attachments/assets/582539bc-f79d-47d2-8b92-730bfc1cd636" />
